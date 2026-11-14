@@ -992,7 +992,9 @@ nodeDefs.forEach((n,i)=>{const el=document.createElement("div");el.className="no
   const src=n[0];el.innerHTML=src.startsWith("g:")?GLYPH[src.slice(2)]:`<img src="${src.startsWith("si:")?ICON(src.slice(3)):(LOGO["dev_"+src.split("/").pop()]||DEV+src+".svg")}" alt="">`;
   orbit.appendChild(el);nodeEls.push([el,0,0])});
 /* Side-profile 3D brain: surface points with gyri, faint wireframe, edges that "fire" in colour, tool icons orbiting in 3D */
-let P3=[],LINKS=[],FIRE=null,FCOL=null,BW=0,BH=0,ANCH=[];
+const TINTS=["#ffffff","#ffffff","#ffffff","#cfe8ff","#e9d5ff","#c8ffd9","#fff3c4","#ffd6ec"];
+let P3=[],LINKS=[],FIRE=null,FCOL=null,LCI=[],PCOL=[],BW=0,BH=0,ANCH=[];
+const GLOW=document.createElement("canvas"),gx=GLOW.getContext("2d");
 const FIRECOLS=["#50fa7b","#8be9fd","#ff79c6","#bd93f9","#f1fa8c","#ffb86c","#ffffff"];
 function surf(cx,cy,cz,rx,ry,rz,n,fold,keep){const out=[];let g=0;
   while(out.length<n&&g<n*20){g++;const u=Math.random()*2-1,th=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u);
@@ -1016,10 +1018,11 @@ function brainShape(){
   for(let i=0;i<P3.length;i++){const d=[];const a=P3[i];for(let j=0;j<P3.length;j++){if(i===j)continue;const b=P3[j];const q=(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2;if(q<.05)d.push([q,j])}
     d.sort((u,v)=>u[0]-v[0]);for(let k=0;k<Math.min(3,d.length);k++){const j=d[k][1];if(j>i)L.push([i,j])}}
   LINKS=L;FIRE=new Float32Array(L.length);FCOL=new Array(L.length).fill("#ffffff");
+  LCI=L.map(()=>Math.floor(Math.random()*TINTS.length));PCOL=P3.map(()=>FIRECOLS[Math.floor(Math.random()*FIRECOLS.length)]);
   ANCH=nodeEls.map(()=>Math.floor(Math.random()*1500));
 }
 brainShape();
-function sizeBrain(){const d=Math.min(devicePixelRatio,2);BW=orbit.clientWidth;BH=orbit.clientHeight;bc.width=BW*d;bc.height=BH*d;bx.setTransform(d,0,0,d,0,0);
+function sizeBrain(){const d=Math.min(devicePixelRatio,2);BW=orbit.clientWidth;BH=orbit.clientHeight;bc.width=BW*d;bc.height=BH*d;bx.setTransform(d,0,0,d,0,0);GLOW.width=Math.ceil(bc.width/4);GLOW.height=Math.ceil(bc.height/4);
   chipEls.forEach(([el,fx,fy])=>{el.style.left=(fx*BW-el.offsetWidth/2)+"px";el.style.top=(fy*BH)+"px"})}
 let mouse={x:-999,y:-999},tgt={x:0,y:0},cur2={x:0,y:0};
 const heroEl=$("#home");
@@ -1046,18 +1049,23 @@ let last=0;
     return {X,Y,z,k}});
   // fire random edges
   const nf=3;for(let n=0;n<nf;n++){const e=Math.floor(Math.random()*LINKS.length);if(FIRE[e]<=0){FIRE[e]=1;FCOL[e]=FIRECOLS[Math.floor(Math.random()*FIRECOLS.length)]}}
-  // base wireframe
-  bx.lineWidth=.6;bx.strokeStyle=light?"rgba(0,0,0,.1)":"rgba(255,255,255,.06)";bx.beginPath();
-  for(const [i,j] of LINKS){bx.moveTo(P[i].X,P[i].Y);bx.lineTo(P[j].X,P[j].Y)}bx.stroke();
-  // points (small squares, depth-dimmed)
-  for(let i=0;i<P3.length;i++){const q=P[i],a=Math.max(.15,Math.min(1,(1.4-q.z)/1.9));const s=P3[i].r*q.k;
-    bx.fillStyle=light?`rgba(0,0,0,${a*.7})`:`rgba(255,255,255,${Math.min(1,a*(.8+.3*Math.sin(T*2+P3[i].ph)))})`;bx.fillRect(q.X-s/2,q.Y-s/2,s,s)}
-  // firing edges, additive glow
-  bx.globalCompositeOperation=light?"source-over":"lighter";
+  // bright wireframe: links tinted by a per-link colour, brighter at the front
+  bx.globalCompositeOperation=light?"source-over":"lighter";bx.lineCap="round";
+  {const B=new Map();for(let e=0;e<LINKS.length;e++){const [i,j]=LINKS[e],a=P[i],b=P[j];const z=(a.z+b.z)/2,lvl=z<-.3?0:z<.4?1:2;const key=LCI[e]*3+lvl;let arr=B.get(key);if(!arr)B.set(key,arr=[]);arr.push(a.X,a.Y,b.X,b.Y)}
+   bx.lineWidth=1.7;for(const [key,arr] of B){const lvl=key%3,col=light?"#222222":TINTS[(key-lvl)/3];bx.strokeStyle=hexA(col,(light?.35:.85)*[1,.62,.28][lvl]);bx.beginPath();
+     for(let n=0;n<arr.length;n+=4){bx.moveTo(arr[n],arr[n+1]);bx.lineTo(arr[n+2],arr[n+3])}bx.stroke()}}
+  // points with soft coloured halos (front half only, batched per colour)
+  if(!light){const H=new Map();for(let i=0;i<P3.length;i+=2){const q=P[i];if(q.z>.5)continue;let arr=H.get(PCOL[i]);if(!arr)H.set(PCOL[i],arr=[]);arr.push(q.X,q.Y,q.k)}
+    for(const [c,arr] of H){bx.fillStyle=hexA(c,.3);bx.beginPath();for(let n=0;n<arr.length;n+=3){bx.moveTo(arr[n]+5*arr[n+2],arr[n+1]);bx.arc(arr[n],arr[n+1],5*arr[n+2],0,7)}bx.fill()}}
+  for(let i=0;i<P3.length;i++){const q=P[i],a=Math.max(.15,Math.min(1,(1.4-q.z)/1.9)),tw=.75+.25*Math.sin(T*2+P3[i].ph);
+    const s=P3[i].r*1.3*q.k;bx.fillStyle=light?`rgba(0,0,0,${a*.75})`:`rgba(255,255,255,${Math.min(1,a*tw)})`;bx.fillRect(q.X-s/2,q.Y-s/2,s,s)}
+  // firing links flare white-hot
   for(let e=0;e<LINKS.length;e++){if(FIRE[e]<=0)continue;FIRE[e]-=dt*1.1;const v=Math.max(0,FIRE[e]);const [i,j]=LINKS[e],a=P[i],b=P[j];
-    bx.strokeStyle=hexA(light&&FCOL[e]==="#ffffff"?"#333333":FCOL[e],.25*v);bx.lineWidth=5;bx.beginPath();bx.moveTo(a.X,a.Y);bx.lineTo(b.X,b.Y);bx.stroke();
-    bx.strokeStyle=hexA(light&&FCOL[e]==="#ffffff"?"#111111":FCOL[e],.95*v);bx.lineWidth=1.4;bx.stroke();
-    bx.fillStyle=hexA("#ffffff",light?0:.8*v);bx.fillRect(a.X-1.2,a.Y-1.2,2.4,2.4);bx.fillRect(b.X-1.2,b.Y-1.2,2.4,2.4)}
+    bx.strokeStyle=hexA(light&&FCOL[e]==="#ffffff"?"#333333":FCOL[e],.35*v);bx.lineWidth=6;bx.beginPath();bx.moveTo(a.X,a.Y);bx.lineTo(b.X,b.Y);bx.stroke();
+    bx.strokeStyle=hexA(light?"#111111":"#ffffff",.95*v);bx.lineWidth=1.8;bx.stroke()}
+  // bloom: blurred copy of the brain added back on top
+  if(!light){const gw=GLOW.width,gh=GLOW.height;gx.clearRect(0,0,gw,gh);gx.filter="blur(2.5px)";gx.drawImage(bc,0,0,gw,gh);gx.filter="none";
+    bx.setTransform(1,0,0,1,0,0);bx.globalAlpha=1;bx.drawImage(GLOW,0,0,bc.width,bc.height);bx.globalAlpha=.6;bx.drawImage(GLOW,0,0,bc.width,bc.height);bx.globalAlpha=1;const d=Math.min(devicePixelRatio,2);bx.setTransform(d,0,0,d,0,0)}
   bx.globalCompositeOperation="source-over";
   // orbiting tool icons in 3D, linked to anchor points on the brain with travelling pulses
   const n=nodeEls.length;
