@@ -6,10 +6,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Asif · Software Engineer</title>
 <meta name="description" content="Md. Mizanur Rahman (Asif), software engineer: React, TypeScript, Node.js, Rust." />
+<meta name="theme-color" content="#050505" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23050505'/%3E%3Cpath d='M8 9h16M11.500 9v4M20.500 9v4M16 9v15M12.500 13.500h7M13.500 18h5' fill='none' stroke='white' stroke-width='1.800'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Md. Mizanur Rahman (Asif) · Software Engineer" />
+<meta property="og:description" content="Full-stack engineer working in React, TypeScript, Node.js, Go and Rust. Ex-Samsung R&amp;D." />
+<meta property="og:url" content="https://asif-portfolio-v3.vercel.app/" />
+<meta property="og:image" content="https://asif-portfolio-v3.vercel.app/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <style>
 :root{
   --bg:#050505;--deep:#000;--strong:#fff;--on-acc:#000;
@@ -91,7 +98,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hchip{position:absolute;z-index:6;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border:1px solid var(--line);border-radius:12px;background:rgba(10,10,10,.75);backdrop-filter:blur(10px);font-size:13.5px;line-height:1.25;text-align:left;color:var(--text-2);transition:transform .4s,border-color .3s;max-width:200px}
 .hchip:hover{border-color:rgba(var(--ink),.4);transform:translateY(-4px)}
 .hchip i{width:26px;height:26px;border-radius:50%;background:rgba(var(--ink),.08);display:grid;place-items:center;font-style:normal;font-size:11px;flex:none}
-.node{position:absolute;left:0;top:0;z-index:3;transition:opacity .4s;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#0b0b0b;display:grid;place-items:center;will-change:transform}
+.node{position:absolute;left:0;top:0;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#0b0b0b;display:grid;place-items:center;will-change:transform}
 .node img{width:18px;height:18px}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
@@ -486,7 +493,7 @@ section.s{padding:140px 0}
 .track b{font-size:16px;color:rgba(var(--ink),.35)}
 .mql{width:auto;height:auto;background:none;border:0;border-radius:0}
 .mql img,.mql svg{width:24px;height:24px}
-.hchip{background:rgba(10,10,10,.55);border-color:var(--line-2)}
+.hchip{background:rgba(10,10,10,.86);border-color:var(--line-2)}
 .job{padding:40px 0}
 .jchips{margin-top:16px;gap:6px}
 .jchips .chip{font-size:11.5px;padding:5px 10px;background:rgba(var(--ink),.05);color:var(--text-2)}
@@ -613,10 +620,90 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
   .typer .t{font-size:12.5px}.typer .cur{height:14px;width:6px}
   .big{font-size:clamp(34px,11.6vw,64px)}
 }
+
+/* ---------- hero labels: one matched set ---------- */
+.hchip{width:216px;max-width:none;height:64px;padding:0 18px 0 12px;gap:13px;border-radius:16px}
+.hchip i{width:40px;height:40px;border-radius:11px;background:rgba(var(--ink),.07);color:var(--text);transition:background .5s,color .5s}
+.hchip i svg{width:19px;height:19px}
+.hchip b{display:block;font-size:14.5px;font-weight:500;color:var(--strong);line-height:1.3}
+.hchip small{display:block;font-size:12px;color:var(--muted);line-height:1.4;white-space:nowrap}
+.hchip.act i{background:rgba(150,190,255,.18);color:#cfe0ff}
+.hchip.act small{color:var(--text-2)}
+@media (min-width:981px) and (max-width:1180px){.hchip{width:196px;padding-right:12px;gap:11px}}
+
+/* ---------- tidy pass ---------- */
+.life .card>p{margin-bottom:26px}
+.about,.oss{align-items:stretch}
+.about .stats{display:grid;grid-auto-rows:1fr}
+.pside{align-content:stretch}
+.faq{max-width:none}
+.contact .eb::after{display:none}
+@media (max-width:980px){#faq .side{text-align:left!important}}
+@media (max-width:640px){
+  .snip,.term{font-size:11px}
+  .socs{display:grid;grid-template-columns:minmax(0,1fr);max-width:320px;margin-inline:auto}
+  .ctas .btn{font-size:14px;padding:7px 7px 7px 16px;gap:10px}.ctas .btn .sq{width:32px;height:32px}.ctas{gap:8px}
+}
+
+/* ========== design review ========== */
+:root{--muted:#a3a3a3;--dim:#949494}
+/* keyboard */
+.skip{position:fixed;left:16px;top:-60px;z-index:300;padding:12px 18px;border-radius:12px;background:#fff;color:#000;font-weight:500;transition:top .2s}.skip:focus{top:16px}
+:where(a,button):focus-visible{outline:2px solid #9ec0ff;outline-offset:3px}
+section[id]{scroll-margin-top:24px}
+/* nothing readable below 12px */
+.lbl,.pick .lbl{font-size:12px;letter-spacing:.14em}
+.tiny,.jchips .chip,.cp,.flag em{font-size:12px}.cp-top,.meter{font-size:12px}.soc small{font-size:12.5px}
+.meter{grid-template-columns:58px 1fr}.cp-row b{width:40px}#cpLog{min-height:66px}
+.lede,.sh .side,.contact .side{font-size:16px;line-height:1.6;color:var(--muted)}
+.job p,.life p{font-size:15px}.stat .c,.cert small,.feat span{font-size:14px;line-height:1.5}
+.track span{color:rgba(var(--ink),.68)}.track b{color:rgba(var(--ink),.5)}
+/* calmer vertical rhythm */
+section.s{padding:108px 0}.sh{margin-bottom:48px}
+main>section.s+section.s::before{margin:-108px auto 108px}
+#hats::before,#creds::before,#faq::before{margin:-60px auto 60px!important}
+/* about numbers fill their cells */
+.stat{display:flex;flex-direction:column;justify-content:space-between;gap:18px}.stat .c{margin-top:0}
+/* skills: every panel shares one cell, so switching never moves the page */
+#panels{display:grid}.panel,.panel.on{display:grid;grid-area:1/1;grid-template-columns:1.15fr 1fr}
+.panel{visibility:hidden}.panel.on{visibility:visible}
+.pside{grid-template-rows:auto 1fr}
+.sees{display:grid;gap:10px;margin-top:20px}
+.see{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:10px 18px;border:1px solid var(--line-2);border-radius:14px;transition:border-color .25s,background .25s}
+.see:hover{border-color:rgba(var(--ink),.35);background:rgba(var(--ink),.04)}
+.see b{display:block;font-weight:400;font-size:15px}.see small{font-size:13px;color:var(--muted)}
+.see i{font-style:normal;color:var(--muted);transition:transform .25s,color .25s}.see:hover i{transform:translateX(3px);color:var(--strong)}
+/* projects: two full cards */
+.oss{grid-template-columns:1.25fr 1fr}
+.repo{display:flex;flex-direction:column}.repo #pLink{margin-top:auto;align-self:flex-start}
+.repo .term{margin:26px 0 22px;min-height:196px}.repo .tools{margin:0 0 28px}
+.why{display:flex;flex-direction:column}.why .feat{grid-template-columns:1fr;gap:0;margin:0 0 26px}
+.why .feat>div{padding:14px 0;border-top:1px solid var(--line-2)}.why .feat{margin-bottom:0}
+.cert small{display:block}
+.clink{display:inline-flex;align-items:center;min-height:32px;margin-top:8px;font-size:13.5px;color:var(--text);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(var(--ink),.35)}
+.clink:hover{text-decoration-color:currentColor}
+.brand{min-height:44px}
+@media (max-width:980px){
+  section.s{padding:80px 0}main>section.s+section.s::before{margin:-80px auto 80px}
+  #panels{display:block}.panel{display:none;visibility:visible}.panel,.panel.on{grid-template-columns:minmax(0,1fr)}.panel:not(.on){display:none}
+  .oss{grid-template-columns:minmax(0,1fr)}
+  .dk-nav a{min-height:44px;display:inline-flex;align-items:center}
+  .dk-nav{-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+  .dk-ind,.dk-hov{height:34px;margin-top:-17px}.fab{width:46px;height:46px}.fab .ring{width:48px;height:48px}
+}
+@media (max-width:640px){
+  .typer{font-size:12px}.snip,.term{font-size:12px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}.tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;min-height:46px;scroll-snap-align:center}
+  .sh{margin-bottom:32px}.sh+.lede,.lede{margin-top:20px}
+  .clink{min-height:44px}.ctas{display:grid;grid-template-columns:1fr 1fr;max-width:320px;margin-inline:auto}.ctas .btn{justify-content:space-between}.ctas .btn:first-child{grid-column:1/-1}
+  .stat{padding:20px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body class="locked">
+<a class="skip" href="#about">Skip to content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"/></filter></svg>
 
@@ -644,10 +731,10 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
 <!-- ============ HERO ============ -->
 <header class="frame" id="home">
   <canvas id="stars" aria-hidden="true"></canvas>
-  <nav class="topnav">
+  <nav class="topnav" aria-label="Main">
     <a href="#home" class="brand"><span class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h24M9 6v6M23 6v6M16 6v22M11 12h10M12 18h8"/></svg></span>Asif</a>
     <div class="seg" id="topSeg">
-      <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#hats">Hats</a><a href="#security">Security</a><a href="#experience">Experience</a><a href="#oss">Projects</a>
+      <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#hats">Skills</a><a href="#security">Security</a><a href="#experience">Experience</a><a href="#oss">Projects</a>
     </div>
     <div class="tn-r">
       <a href="#contact" class="btn tall">Hire me <span class="sq"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l6-6M4 3h5v5"/></svg></span></a>
@@ -655,9 +742,9 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
   </nav>
 
   <div class="hero">
-    <div class="typer">Md. Mizanur Rahman · <span class="t" id="typed"></span><span class="cur"></span></div>
+    <div class="typer">Md. Mizanur Rahman · <span class="t" id="typed" aria-hidden="true"></span><span class="cur" aria-hidden="true"></span></div>
     <h1 class="big"><span class="l1">Many Stacks.</span><br><span class="l2">One Engineer.</span><span class="binary" id="binary" aria-hidden="true"></span></h1>
-    <div class="cta"><a href="#hats" class="btn tall">Explore my work <span class="sq"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l6-6M4 3h5v5"/></svg></span></a></div>
+    <div class="cta"><a href="#oss" class="btn tall">Explore my work <span class="sq"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l6-6M4 3h5v5"/></svg></span></a></div>
     <div class="orbit" id="orbit">
       <canvas id="brain" aria-hidden="true"></canvas>
     </div>
@@ -683,7 +770,7 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
       </div>
       <div class="card stats reveal reveal-d1">
         <div class="stat"><div class="n">2.5<sup>yrs</sup></div><div class="c">Software engineer at Samsung R&amp;D Institute Bangladesh</div></div>
-        <div class="stat"><div class="n"><span data-count="5">0</span><sup>×</sup></div><div class="c">Samsung products shipped on</div></div>
+        <div class="stat"><div class="n"><span data-count="5">0</span></div><div class="c">Samsung products I helped ship</div></div>
         <div class="stat"><div class="n"><span data-count="9">0</span></div><div class="c">Languages, from TypeScript to Rust and Go</div></div>
         <div class="stat"><div class="n"><span data-count="2">0</span></div><div class="c">Companies: Samsung R&amp;D and Makebell</div></div>
       </div>
@@ -695,7 +782,7 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
 <section class="s" id="hats" style="padding-top:20px">
   <div class="wrap">
     <div class="sh reveal">
-      <div><div class="eb">02 / The hats</div><h2>Pick a layer.</h2></div>
+      <div><div class="eb">02 / Skills</div><h2>Pick a layer.</h2></div>
       <p class="side">Every tab is work I've shipped, at Samsung, at Makebell or in my own projects. Switch between them.</p>
     </div>
     <div class="tabs reveal" id="tabs" role="tablist"></div>
@@ -726,7 +813,7 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
       </div>
       <div class="card reveal reveal-d1">
         <div class="lbl">Governance</div>
-        <h3>ISO 27001 consultant · ISMS</h3>
+        <h3>ISO 27001 · ISMS</h3>
         <ul class="arrows">
           <li>Completed the ISO 27001 Stage 2 certification audit by building the ISMS end to end</li>
           <li>Wrote the risk register, risk treatment plan and Statement of Applicability</li>
@@ -754,7 +841,7 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
 <section class="s" id="creds" style="padding-top:20px">
   <div class="wrap">
     <div class="sh reveal">
-      <div><div class="eb">05 / Credentials &amp; wins</div><h2>Proof of work.</h2></div>
+      <div><div class="eb">05 / Credentials</div><h2>Proof of work.</h2></div>
       <p class="side">Certification, education, research and clubs.</p>
     </div>
     <div class="certs" id="certs"></div>
@@ -775,13 +862,13 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
         <h3 id="pName"></h3>
         <p class="desc" id="pDesc"></p>
         <div class="term" id="term"></div>
-        <div class="feat" id="pFeat"></div>
-        <a href="https://github.com/mizanurasif" class="gh" id="pLink">View on GitHub ↗</a>
+        <div class="tools" id="ossTools"></div>
+        <a href="https://github.com/mizanurasif" class="btn" id="pLink" target="_blank" rel="noopener">View on GitHub <span class="sq"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l6-6M4 3h5v5"/></svg></span></a>
       </div>
       <div class="card why reveal reveal-d1 swap" id="why">
         <div class="lbl">Why it matters</div>
         <p class="big2" id="pWhy"></p>
-        <div class="tools" id="ossTools"></div>
+        <div class="feat" id="pFeat"></div>
       </div>
     </div>
   </div>
@@ -850,8 +937,8 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
   <div class="goo" id="goo"><i></i><i></i><i></i></div>
   <div class="dock" id="dock">
     <a href="#home" class="dk-btn dk-logo" aria-label="Home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h24M9 6v6M23 6v6M16 6v22M11 12h10M12 18h8"/></svg></a>
-    <nav class="dk-nav" id="dkNav">
-      <a href="#about">About</a><a href="#hats">Hats</a><a href="#security">Security</a><a href="#experience">Experience</a><a href="#oss">Projects</a><a href="#life">Life</a><a href="#faq">FAQ</a>
+    <nav class="dk-nav" id="dkNav" aria-label="Sections">
+      <a href="#about">About</a><a href="#hats">Skills</a><a href="#security">Security</a><a href="#experience">Experience</a><a href="#oss">Projects</a><a href="#life">Life</a><a href="#faq">FAQ</a>
     </nav>
     <a href="#contact" class="dk-btn dk-go" aria-label="Contact"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" style="width:14px;height:14px"><path d="M3 9l6-6M4 3h5v5"/></svg></a>
   </div>
@@ -861,6 +948,7 @@ main>section.s+section.s::before{content:"";display:block;width:min(1192px,100% 
   <button class="fab" id="topFab" aria-label="Back to top"><svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" id="ringC"/></svg><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 </div>
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
@@ -873,18 +961,18 @@ const iconTile=(slug,name)=>slug?`<img class="${DARKLOGO.has(slug)?"dk":slug==="
 /* ---------------- data: Md. Mizanur Rahman (Asif), from his CV ---------------- */
 const roles=["C","C++","Rust","Go","JavaScript","TypeScript","Python","Kotlin","SQL","HTML","CSS","React","Next.js","Tauri","Node.js","Express","FastAPI","React Native","ASP.NET Core","REST APIs","PostgreSQL","MySQL","SQLite","MongoDB","Docker","Kubernetes","AWS","CI/CD","Git","NPM","Linux","ISO 27001","ISMS","Risk assessment","OAuth 2.0","JWT"];
 const hats=[
- {t:"Front-end",cat:"React · TypeScript · three.js",h:"Front-end engineer.",d:"Interfaces for internal portals, desktop tools and my own products, built from reusable parts and wired to real APIs.",b:["React and TypeScript UI for a cross-platform desktop app","Replaced TMPortal's default layout with a custom sidebar and navigation menu","Reusable tables, forms and dialogs shared across every portal page","An interactive three.js glTF viewer in PrintForge"],r:["Front-end Engineer","React Developer"],tools:[["react","React"],["typescript","TypeScript"],["nextdotjs","Next.js"],["threedotjs","three.js"],["javascript","JavaScript"],["tauri","Tauri"]]},
- {t:"Desktop & Rust",cat:"Tauri · Rust",h:"Desktop app developer.",d:"Cross-platform desktop software with a Rust core, plus the Visual Studio tooling Tizen developers use every day.",b:["Cross-platform desktop apps built with Tauri","Rust backend that fetches, filters and updates device data","Enabled debugging and app installs on RISC-V Tizen devices from Visual Studio"],r:["Desktop Engineer","Rust Developer"],tools:[["tauri","Tauri"],["rust","Rust"],["dotnet",".NET"],["csharp","C#"],["","Visual Studio"],["linux","Linux"]]},
- {t:"Back-end",cat:"APIs · Data",h:"Back-end engineer.",d:"REST APIs and data layers that stay correct under failure, from device control to file uploads.",b:["Express REST API that connects devices over IP, filters logs and scans the subnet to discover devices","Async FastAPI blog API with OAuth 2.0, JWT and Argon2","A 50 MB PrintForge upload pipeline that validates glTF and saves atomically with rollback","HookFlow, a Go webhook service with a PostgreSQL job queue, retries and backoff"],r:["Back-end Engineer","API Developer"],tools:[["nodedotjs","Node.js"],["express","Express"],["go","Go"],["fastapi","FastAPI"],["python","Python"],["dotnet","ASP.NET Core"],["postgresql","PostgreSQL"],["mysql","MySQL"],["mongodb","MongoDB"],["sqlite","SQLite"]]},
- {t:"Mobile & Protocols",cat:"Android · iOS · Bytes",h:"Mobile & protocol engineer.",d:"The layer between a smart ring and the phone: byte parsers, protocols and the bugs hidden in binary data.",b:["Unified all Android byte parsers of the Samsung Ring Plugin into one generic parser","Designed byte protocols for new health-sensing modules and shipped them end to end","Fixed user-reported bugs by correlating ring binary data with Samsung Health logs","Built NextStep in React Native with Expo Router"],r:["Mobile Engineer","Protocol Designer"],tools:[["android","Android"],["kotlin","Kotlin"],["ios","iOS"],["expo","Expo"],["react","React Native"],["firebase","Firebase"]]},
- {t:"AI & Agents",cat:"Agents · Tool calling · LLMs",h:"AI-native engineer.",d:"Agentic coding and AI agent harnesses in the daily workflow, plus AI features that cite their sources.",b:["Hands-on with AI-native development, agentic coding and AI agent harnesses","A research agent with a tool-calling loop, web search and cited answers streamed over SSE","One agent harness shared by separate OpenAI and Claude loops, chosen by a server setting","LLM extraction with strict JSON-schema output, checked against the source text","Hunyuan3D-2 image-to-3D in PrintForge, streamed over Server-Sent Events","Chronic kidney disease classifiers deployed as a Streamlit app"],r:["AI Engineer","ML Engineer"],tools:[["","OpenAI API"],["","Claude"],["typescript","TypeScript"],["python","Python"],["streamlit","Streamlit"],["pytorch","Deep learning"]]},
- {t:"DevOps & Cloud",cat:"Containers · Kubernetes · AWS",h:"DevOps & cloud.",d:"Containerised apps deployed the proper way: services, ingress, config and secrets kept apart.",b:["Containerised a Next.js and MongoDB app and deployed each part to Kubernetes","Routed all traffic through a single NGINX Ingress","Config in ConfigMaps, credentials in Secrets, on minikube and AWS","Multi-stage Docker images for FastAPI Blog and HookFlow, the latter distroless"],r:["DevOps","Cloud"],tools:[["docker","Docker"],["kubernetes","Kubernetes"],["","AWS"],["nginx","NGINX"],["git","Git"],["linux","Linux"]]},
- {t:"Tooling & Docs",cat:"CLI · Developer experience",h:"Developer tooling.",d:"Tools that fix a developer's setup before they have to ask, and the documentation that explains the rest.",b:["Tizen Doctor CLI checks .NET, Web and Native Tizen environments on Linux, macOS and Windows","Diagnostics that detect and fix common SDK and build-tool problems","Wrote Tizen Doctor's complete official documentation","Documented new and previously undocumented Visual Studio extension features"],r:["Tooling Engineer","Technical Writer"],tools:[["nodedotjs","Node.js"],["javascript","JavaScript"],["npm","NPM"],["","VS Code"],["","Visual Studio"],["markdown","Markdown"]]}
+ {t:"Front-end",see:[["PrintForge","3D marketplace with a glTF viewer"],["TMPortal","Samsung R&D, internal portal","#experience"]],cat:"React · TypeScript · three.js",h:"Front-end engineer.",d:"Interfaces for internal portals, desktop tools and my own products, built from reusable parts and wired to real APIs.",b:["React and TypeScript UI for a cross-platform desktop app","Replaced TMPortal's default layout with a custom sidebar and navigation menu","Reusable tables, forms and dialogs shared across every portal page","An interactive three.js glTF viewer in PrintForge"],r:["Front-end Engineer","React Developer"],tools:[["react","React"],["typescript","TypeScript"],["nextdotjs","Next.js"],["threedotjs","three.js"],["javascript","JavaScript"],["tauri","Tauri"]]},
+ {t:"Desktop & Rust",see:[["Device Manager","Official Tizen documentation","https://samsungtizenos.com/docs/sdk-tools/dotnet/visual-studio/vstools/tools/device-manager"],["MDR agent","Rust endpoint agent at Makebell","#security"]],cat:"Tauri · Rust",h:"Desktop app developer.",d:"Cross-platform desktop software with a Rust core, plus the Visual Studio tooling Tizen developers use every day.",b:["Cross-platform desktop apps built with Tauri","Rust backend that fetches, filters and updates device data","Enabled debugging and app installs on RISC-V Tizen devices from Visual Studio"],r:["Desktop Engineer","Rust Developer"],tools:[["tauri","Tauri"],["rust","Rust"],["dotnet",".NET"],["csharp","C#"],["","Visual Studio"],["linux","Linux"]]},
+ {t:"Back-end",see:[["HookFlow","Webhook delivery in Go"],["FastAPI Blog","Async REST API with OAuth 2.0"],["Shoe Store","ASP.NET Core and EF Core"]],cat:"APIs · Data",h:"Back-end engineer.",d:"REST APIs and data layers that stay correct under failure, from device control to file uploads.",b:["Express REST API that connects devices over IP, filters logs and scans the subnet to discover devices","Async FastAPI blog API with OAuth 2.0, JWT and Argon2","A 50 MB PrintForge upload pipeline that validates glTF and saves atomically with rollback","HookFlow, a Go webhook service with a PostgreSQL job queue, retries and backoff"],r:["Back-end Engineer","API Developer"],tools:[["nodedotjs","Node.js"],["express","Express"],["go","Go"],["fastapi","FastAPI"],["python","Python"],["dotnet","ASP.NET Core"],["postgresql","PostgreSQL"],["mysql","MySQL"],["mongodb","MongoDB"],["sqlite","SQLite"]]},
+ {t:"Mobile & Protocols",see:[["NextStep","React Native app with Expo"],["Samsung Ring Plugin","Samsung R&D, Android and iOS","#experience"]],cat:"Android · iOS · Bytes",h:"Mobile & protocol engineer.",d:"The layer between a smart ring and the phone: byte parsers, protocols and the bugs hidden in binary data.",b:["Unified all Android byte parsers of the Samsung Ring Plugin into one generic parser","Designed byte protocols for new health-sensing modules and shipped them end to end","Fixed user-reported bugs by correlating ring binary data with Samsung Health logs","Built NextStep in React Native with Expo Router"],r:["Mobile Engineer","Protocol Designer"],tools:[["android","Android"],["kotlin","Kotlin"],["ios","iOS"],["expo","Expo"],["react","React Native"],["firebase","Firebase"]]},
+ {t:"AI & Agents",see:[["NextStep","Research agent with cited answers"],["PrintForge","AI image-to-3D"],["CKD Detection","Classifiers served with Streamlit"]],cat:"Agents · Tool calling · LLMs",h:"AI-native engineer.",d:"Agentic coding and AI agent harnesses in the daily workflow, plus AI features that cite their sources.",b:["Hands-on with AI-native development, agentic coding and AI agent harnesses","A research agent with a tool-calling loop, web search and cited answers streamed over SSE","One agent harness shared by separate OpenAI and Claude loops, chosen by a server setting","LLM extraction with strict JSON-schema output, checked against the source text"],r:["AI Engineer","ML Engineer"],tools:[["","OpenAI API"],["","Claude"],["typescript","TypeScript"],["python","Python"],["streamlit","Streamlit"],["pytorch","Deep learning"]]},
+ {t:"DevOps & Cloud",see:[["Kubernetes Deploy","minikube and AWS"],["HookFlow","Distroless Docker image"]],cat:"Containers · Kubernetes · AWS",h:"DevOps & cloud.",d:"Containerised apps deployed the proper way: services, ingress, config and secrets kept apart.",b:["Containerised a Next.js and MongoDB app and deployed each part to Kubernetes","Routed all traffic through a single NGINX Ingress","Config in ConfigMaps, credentials in Secrets, on minikube and AWS","Multi-stage Docker images for FastAPI Blog and HookFlow, the latter distroless"],r:["DevOps","Cloud"],tools:[["docker","Docker"],["kubernetes","Kubernetes"],["","AWS"],["nginx","NGINX"],["git","Git"],["linux","Linux"]]},
+ {t:"Tooling & Docs",see:[["Tizen Doctor CLI","Samsung R&D","#experience"],["VS Extension for Tizen","Samsung R&D","#experience"]],cat:"CLI · Developer experience",h:"Developer tooling.",d:"Tools that fix a developer's setup before they have to ask, and the documentation that explains the rest.",b:["Tizen Doctor CLI checks .NET, Web and Native Tizen environments on Linux, macOS and Windows","Diagnostics that detect and fix common SDK and build-tool problems","Wrote Tizen Doctor's complete official documentation","Documented new and previously undocumented Visual Studio extension features"],r:["Tooling Engineer","Technical Writer"],tools:[["nodedotjs","Node.js"],["javascript","JavaScript"],["npm","NPM"],["","VS Code"],["","Visual Studio"],["markdown","Markdown"]]}
 ];
 const jobs=[
  ["Jun → Oct 2026","Member of Technical Staff","Makebell · Contract · Hong Kong SAR (Remote)","Endpoint security software and ISO 27001 audit preparation: an MDR platform with a Rust endpoint agent, and the ISMS mapped to evidence for the Stage 2 audit.",[]],
  ["Mar 2024 → Sep 2026","Software Engineer","Samsung R&D Institute Bangladesh · Full-time · Dhaka","Developer tools and device software for the Tizen platform and Samsung's smart-ring ecosystem. Wrote 80% of Device Manager.",["Device Manager","Device APIs","Samsung Ring Plugin","TMPortal","Tizen Doctor CLI","VS Extension for Tizen"]]];
-const certs=[["Professional","Samsung SWC Professional","Samsung R&D Institute Bangladesh"],["Education","B.Sc. in CSE","KUET · CGPA 3.43 · 2019–2024"],["Research","Brain Tumour Segmentation","Thesis · hybrid 3D MRI U-Net with dynamic convolution and attention"],["Leadership","Assistant General Secretary","Bit2Byte · KUET"]];
+const certs=[["Professional","Samsung SWC Professional","Samsung R&D Institute Bangladesh","https://drive.google.com/file/d/1Lb5RHzMGiVSsIdMrdiptU55DFeWxSiIo/view?usp=sharing"],["Education","B.Sc. in CSE","KUET · CGPA 3.43 · 2019–2024"],["Research","Brain Tumor Segmentation","Thesis · hybrid 3D MRI U-Net with dynamic convolution and attention"],["Leadership","Assistant General Secretary","Bit2Byte · KUET"]];
 const T_=(c,t)=>`<span class="${c}">${t}</span>`;
 const projects=[
  {url:"https://github.com/mizanurasif/printforge",cat:"Marketplace · 3D",name:"PrintForge",stack:"Next.js · PostgreSQL · three.js",badges:["Next.js","TypeScript","three.js"],
@@ -929,23 +1017,24 @@ const projects=[
   feat:[["Clinical inputs","Blood pressure, blood cell counts, sugar level"],["Compared models","Several classifiers, best one kept"],["Usable","Deployed as a Streamlit web app"],["End to end","Data, training and app in Python"]],
   why:"It turns a model comparison into a tool someone can use: enter clinical values and get a prediction.",
   tools:[["python","Python"],["streamlit","Streamlit"]]}];
-const faqs=[["Who is Asif?","Md. Mizanur Rahman, known as Asif. He's a software engineer from Dhaka, Bangladesh who has worked at Samsung R&D Institute Bangladesh and Makebell Limited, and studied CSE at KUET."],["What does Asif do?","Full-stack and desktop software in React, TypeScript, Node.js and Rust. He works AI-native with agentic coding, and also does byte protocols for wearables, AI agents, and security engineering including ISO 27001."],["How can I contact Asif?","Email mizanurasif02@gmail.com, or reach him on LinkedIn or GitHub."],["Is Asif open to work?","Yes: software engineering, full-stack and backend roles, including remote opportunities."]];
+const faqs=[["Who is Asif?","Md. Mizanur Rahman, known as Asif. He's a software engineer from Dhaka, Bangladesh who has worked at Samsung R&D Institute Bangladesh and Makebell Limited, and studied CSE at KUET."],["What does Asif do?","Full-stack and desktop software in React, TypeScript, Node.js and Rust. He works AI-native with agentic coding, and also does byte protocols for wearables, AI agents, and security engineering including ISO 27001."],["How can I contact Asif?","Email mizanurasif02@gmail.com, call +8801618070639, or reach him on LinkedIn or GitHub."],["Is Asif open to work?","Yes: software engineering, full-stack and backend roles, including remote opportunities."]];
 const socials=[["GitHub","github","@mizanurasif","https://github.com/mizanurasif"],["LinkedIn","","in/mizanur-rahman-asif","https://linkedin.com/in/mizanur-rahman-asif"],["Email","gmail","mizanurasif02@gmail.com","mailto:mizanurasif02@gmail.com"],["Phone","","+8801618070639","tel:+8801618070639"]];
 
 /* ---------------- render ---------------- */
 $("#track").innerHTML=[...roles,...roles].map(r=>`<b>✦</b><span>${r}</span>`).join("");
-$("#tabs").innerHTML=hats.map((h,i)=>`<button class="tab${i?"":" on"}" role="tab" aria-selected="${!i}" data-i="${i}"><span class="fill"></span><span class="tx">${h.t}</span></button>`).join("");
-$("#panels").innerHTML=hats.map((h,i)=>`<div class="panel${i?"":" on"}" role="tabpanel">
+$("#tabs").innerHTML=hats.map((h,i)=>`<button class="tab${i?"":" on"}" role="tab" id="tab${i}" aria-controls="panel${i}" tabindex="${i?-1:0}" aria-selected="${!i}" data-i="${i}"><span class="fill"></span><span class="tx">${h.t}</span></button>`).join("");
+$("#panels").innerHTML=hats.map((h,i)=>`<div class="panel${i?"":" on"}" role="tabpanel" id="panel${i}" aria-labelledby="tab${i}">
  <div class="card"><div class="lbl" style="color:var(--muted)">${h.cat}</div><h3>${h.h}</h3><p class="desc">${h.d}</p>
   <ul class="arrows">${h.b.map(x=>`<li>${x}</li>`).join("")}</ul>
   <div class="chips">${h.r.map(x=>`<span class="chip">${x}</span>`).join("")}</div></div>
  <div class="pside">
   <div class="card"><div class="lbl">Toolkit <span class="m">· ${h.tools.length} tools</span></div>
    <div class="tools">${h.tools.map(t=>`<span class="tool"><span class="ti">${iconTile(t[0],t[1])}</span>${t[1]}</span>`).join("")}</div></div>
+  <div class="card seen"><div class="lbl">See it in</div><div class="sees">${h.see.map(x=>`<a class="see" href="${x[2]||"#oss"}"${x[2]?"":` data-proj="${x[0]}"`}${(x[2]||"").startsWith("http")?' target="_blank" rel="noopener"':""}><span><b>${x[0]}</b><small>${esc(x[1])}</small></span><i aria-hidden="true">${(x[2]||"").startsWith("http")?"↗":"→"}</i></a>`).join("")}</div></div>
  </div></div>`).join("");
 $("#jobs").innerHTML=jobs.map(j=>`<div class="job reveal"><div class="when">${j[0]}</div><div><h3>${j[1]}</h3><div class="org">${j[2]}</div></div><div><p>${j[3]}</p>${j[4].length?`<div class="chips jchips">${j[4].map(c=>`<span class="chip">${c}</span>`).join("")}</div>`:""}</div></div>`).join("");
-$("#certs").innerHTML=certs.map((c,i)=>`<div class="card cert reveal" style="transition-delay:${(i%3)*.06}s"><div class="lbl">${c[0]}</div><h4>${c[1]}</h4><small>${c[2]}</small></div>`).join("");
-$("#faqs").innerHTML=faqs.map(f=>`<div class="q reveal"><button aria-expanded="false"><span>${f[0]}</span><span class="pl"><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4"><path d="M5 1v8M1 5h8"/></svg></span></button><div class="ans"><div><p>${f[1]}</p></div></div></div>`).join("");
+$("#certs").innerHTML=certs.map((c,i)=>`<div class="card cert reveal" style="transition-delay:${(i%3)*.06}s"><div class="lbl">${c[0]}</div><h4>${c[1]}</h4><small>${c[2]}</small>${c[3]?`<a class="clink" href="${c[3]}" target="_blank" rel="noopener">View certificate ↗</a>`:""}</div>`).join("");
+$("#faqs").innerHTML=faqs.map((f,i)=>`<div class="q reveal"><button aria-expanded="false" aria-controls="ans${i}"><span>${f[0]}</span><span class="pl"><svg viewBox="0 0 10 10" stroke="currentColor" stroke-width="1.4"><path d="M5 1v8M1 5h8"/></svg></span></button><div class="ans" id="ans${i}"><div><p>${f[1]}</p></div></div></div>`).join("");
 const SOCI={"Phone":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5C10.6 20 4 13.4 3.5 5.6A1.5 1.5 0 0 1 5 4z\"/></svg>","GitHub": "<svg viewBox=\"0 0 16 16\" fill=\"currentColor\"><path d=\"M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.4 7.4 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.7-3.6 3.9.3.3.5.8.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z\"/></svg>", "LinkedIn": "<svg viewBox=\"0 0 16 16\" fill=\"currentColor\"><path d=\"M3.6 6h2.6v8.4H3.6zM4.9 1.8a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM7.8 6h2.5v1.2c.4-.7 1.2-1.4 2.5-1.4 2.7 0 3.2 1.8 3.2 4.1v4.5h-2.6v-4c0-1 0-2.2-1.3-2.2s-1.6 1-1.6 2.1v4.1H7.8z\"/></svg>", "Email": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"M3.5 6.5l8.5 6.5 8.5-6.5\"/></svg>"};
 $("#socs").innerHTML=socials.map(x=>`<a class="soc" href="${x[3]}"><span class="si">${SOCI[x[0]]||""}</span><span><b>${x[0]}</b><small>${x[2]}</small></span></a>`).join("");
 
@@ -966,8 +1055,9 @@ const bootLines=[
  '<span class="m">&gt;</span> <span class="r">mdr</span> <span class="m">·</span> <span class="b">iso 27001</span> <span class="m">..........</span> <span class="g">ok</span>'];
 $("#bootLines").innerHTML=bootLines.map(l=>`<div class="ln">${l}</div>`).join("");
 let booted=false,bootI=0;
-const bootTimer=setInterval(()=>{const ls=$$("#bootLines .ln");if(bootI<ls.length){ls[bootI].classList.add("on");bootI++;const p=Math.round(bootI/ls.length*100);$("#bootBar").style.width=p+"%";$("#bootPct").textContent=p+"%";if(bootI===ls.length){$("#bootState").textContent="ACCESS GRANTED";setTimeout(endBoot,650)}}},230);
-function endBoot(){if(booted)return;booted=true;clearInterval(bootTimer);$$("#bootLines .ln").forEach(l=>l.classList.add("on"));$("#bootBar").style.width="100%";$("#bootPct").textContent="100%";$("#bootState").textContent="ACCESS GRANTED";setTimeout(()=>{$("#boot").classList.add("done");document.body.classList.remove("locked");startTyper()},250)}
+const bootTimer=setInterval(()=>{const ls=$$("#bootLines .ln");if(bootI<ls.length){ls[bootI].classList.add("on");bootI++;const p=Math.round(bootI/ls.length*100);$("#bootBar").style.width=p+"%";$("#bootPct").textContent=p+"%";if(bootI===ls.length){$("#bootState").textContent="ACCESS GRANTED";setTimeout(endBoot,220)}}},95);
+try{if(sessionStorage.getItem("seen")||matchMedia("(prefers-reduced-motion: reduce)").matches){$("#boot").style.transition="none";setTimeout(()=>endBoot(),0)}sessionStorage.setItem("seen","1")}catch(e){}
+function endBoot(){if(booted)return;booted=true;clearInterval(bootTimer);$$("#bootLines .ln").forEach(l=>l.classList.add("on"));$("#bootBar").style.width="100%";$("#bootPct").textContent="100%";$("#bootState").textContent="ACCESS GRANTED";setTimeout(()=>{$("#boot").classList.add("done");document.body.classList.remove("locked");startTyper()},120)}
 $("#boot").addEventListener("click",endBoot);addEventListener("keydown",e=>{if(!booted)endBoot()});
 
 /* ---------------- typer ---------------- */
@@ -1016,9 +1106,14 @@ document.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if
 /* ---------------- hats: tabs with autoplay progress ---------------- */
 let hatI=0,hatT0=performance.now(),hatPaused=false;const HAT_MS=7000;
 function setHat(i,user){hatI=i;hatT0=performance.now();if(user)hatPaused=true;
-  $$(".tab").forEach((t,j)=>{t.classList.toggle("on",j===i);t.setAttribute("aria-selected",j===i);t.querySelector(".fill").style.transform=j===i&&!hatPaused?"scaleX(0)":(j===i?"scaleX(1)":"scaleX(0)")});
+  $$(".tab").forEach((t,j)=>{t.classList.toggle("on",j===i);t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1;t.querySelector(".fill").style.transform=j===i&&!hatPaused?"scaleX(0)":(j===i?"scaleX(1)":"scaleX(0)")});
   $$(".panel").forEach((p,j)=>p.classList.toggle("on",j===i))}
-$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setHat(+b.dataset.i,true)});
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){setHat(+b.dataset.i,true);const r=$("#tabs");if(r.scrollWidth>r.clientWidth)r.scrollTo({left:b.offsetLeft-(r.clientWidth-b.offsetWidth)/2,behavior:"smooth"})}});
+const stopHats=()=>{if(!hatPaused)setHat(hatI,true)};
+$("#panels").addEventListener("pointerenter",stopHats);$("#hats").addEventListener("focusin",stopHats);
+$("#tabs").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=(hatI+d+hats.length)%hats.length;setHat(n,true);$$(".tab")[n].focus()});
+if(innerWidth<981||matchMedia("(prefers-reduced-motion: reduce)").matches)stopHats();
+$("#panels").addEventListener("click",e=>{const a=e.target.closest("[data-proj]");if(a)showProject(projects.findIndex(p=>p.name===a.dataset.proj),false)});
 let hatsVisible=false;new IntersectionObserver(es=>hatsVisible=es[0].isIntersecting,{threshold:.25}).observe($("#hats"));
 (function hatLoop(t){if(!hatPaused){if(!hatsVisible)hatT0=t-(parseFloat($$(".tab")[hatI].dataset.k||0)*HAT_MS);
   const k=Math.min(1,(t-hatT0)/HAT_MS);const tab=$$(".tab")[hatI];tab.dataset.k=k;tab.querySelector(".fill").style.transform=`scaleX(${k})`;
@@ -1037,7 +1132,7 @@ function typeTerm(lines){const run=++typeRun,el=$("#term");el.innerHTML="";let i
    if(!typed){el.innerHTML+=html+"\n";setTimeout(line,260);return}
    const tmp=document.createElement("div");tmp.innerHTML=html;const plain=tmp.textContent;let c=0;const base=el.innerHTML;
    (function ch(){if(run!==typeRun)return;el.innerHTML=base+esc(plain.slice(0,c));if(c++<plain.length)setTimeout(ch,24);else{el.innerHTML=base+html+"\n";setTimeout(line,240)}})()})()}
-$("#picker").innerHTML=projects.map((p,i)=>`<button class="pick${i?"":" on"}" role="tab" aria-selected="${!i}" data-i="${i}"><span class="lbl">${p.cat}</span><b>${p.name}</b><small>${p.stack}</small><i class="bar"></i></button>`).join("");
+$("#picker").innerHTML=projects.map((p,i)=>`<button class="pick${i?"":" on"}" role="tab" aria-controls="repo" aria-selected="${!i}" data-i="${i}"><span class="lbl">${p.cat}</span><b>${p.name}</b><small>${p.stack}</small><i class="bar"></i></button>`).join("");
 let curProj=-1,termSeen=false;
 function fill(p){
   $("#pBadges").innerHTML=p.badges.map(b=>`<span class="tiny">${b}</span>`).join("");
@@ -1126,7 +1221,7 @@ setInterval(()=>{const sq=$$("#board span");const x=sq[Math.floor(Math.random()*
 (()=>{const nav=$("#dkNav"),ind=document.createElement("span"),hov=document.createElement("span");ind.className="dk-ind";hov.className="dk-hov";nav.prepend(hov);nav.prepend(ind);
   const links=[...nav.querySelectorAll("a")];
   const place=(el,a)=>{if(!a){el.style.opacity=0;return}el.style.opacity=1;el.style.width=a.offsetWidth+"px";el.style.transform=`translateX(${a.offsetLeft}px)`};
-  const sync=()=>place(ind,links.find(a=>a.classList.contains("on")));
+  const sync=()=>{const a=links.find(a=>a.classList.contains("on"));place(ind,a);if(a&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:"smooth"})};
   new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:["class"]});
   links.forEach(a=>{a.addEventListener("pointerenter",()=>{place(hov,a);hov.classList.add("show")})});
   nav.addEventListener("pointerleave",()=>hov.classList.remove("show"));
@@ -1144,7 +1239,14 @@ function sizeStars(){const d=Math.min(devicePixelRatio,2);sc.width=sc.clientWidt
 /* ---------------- brain: particle network + chips ---------------- */
 const bc=$("#brain"),bx=bc.getContext("2d"),orbit=$("#orbit");let pts=[],chipEls=[],nodeEls=[];
 const COLORS=["#50fa7b","#8be9fd","#ff79c6","#bd93f9","#f1fa8c","#ffffff","#ffffff","#ffffff"];
-const chipDefs=[["✦","React &amp; TypeScript Front-end",.1,.42],["⌘","Tauri &amp; Rust Desktop",.31,.06],["⧉","Node, Go &amp; FastAPI",.53,.45],["◎","AI Agents &amp; LLMs",.86,.12],["⌁","Security &amp; ISO 27001",.77,.67]];
+const CI=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+/* [icon, title, stack, side (-1 left, 0 centre, 1 right), row (-1 top, 0 middle, 1 bottom)], clockwise then centre */
+const chipDefs=[
+ [CI('<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18M6.500 6.800h.01M9 6.800h.01"/>'),"Front-end","React &amp; TypeScript",-1,-1],
+ [CI('<path d="M12 3.500l1.900 5.100 5.100 1.900-5.100 1.900L12 17.500l-1.900-5.100L5 10.500l5.100-1.900zM18.500 16v4M16.500 18h4"/>'),"AI agents","LLMs &amp; tool calling",1,-1],
+ [CI('<path d="M12 3l7.500 3v5.500c0 4.500-3.200 8-7.500 9.500-4.300-1.500-7.500-5-7.500-9.500V6z"/><path d="M8.800 12l2.300 2.300 4.200-4.600"/>'),"Security","ISO 27001 &amp; MDR",1,1],
+ [CI('<rect x="3" y="4" width="18" height="12.500" rx="2"/><path d="M9 20.500h6M12 16.500v4"/>'),"Desktop","Tauri &amp; Rust",-1,1],
+ [CI('<rect x="4" y="4" width="16" height="6.500" rx="2"/><rect x="4" y="13.500" width="16" height="6.500" rx="2"/><path d="M7.500 7.250h.01M7.500 16.750h.01"/>'),"Back-end","Node, Go &amp; FastAPI",0,0]];
 const DEV="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/";
 const GLYPH={
  cicd:'<svg viewBox="0 0 24 24" fill="none" stroke="#6ea8ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-1.8-2.6-3.2-4-5.2-4a4 4 0 0 0 0 8c2 0 3.4-1.4 5.2-4s3.2-4 5.2-4a4 4 0 0 1 0 8c-2 0-3.4-1.4-5.2-4z"/></svg>',
@@ -1156,7 +1258,7 @@ const GLYPH={
 /* [source, full name, invert-in-dark] — source: devicon path, "si:" simple-icons slug, or "g:" own glyph */
 const nodeDefs=[
  ["javascript/javascript-original","JavaScript"],["typescript/typescript-original","TypeScript"],["c/c-original","C"],["python/python-original","Python"],["rust/rust-original","Rust",1],["go/go-original","Go"],["cplusplus/cplusplus-original","C++"],["kotlin/kotlin-original","Kotlin"],["g:db","SQL"]];
-chipDefs.forEach(c=>{const el=document.createElement("div");el.className="hchip";el.innerHTML=`<i>${c[0]}</i><span>${c[1]}</span>`;orbit.appendChild(el);chipEls.push([el,c[2],c[3]])});
+chipDefs.forEach(c=>{const el=document.createElement("div");el.className="hchip";el.innerHTML=`<i>${c[0]}</i><span><b>${c[1]}</b><small>${c[2]}</small></span>`;orbit.appendChild(el);chipEls.push([el,c[3],c[4]])});
 nodeDefs.forEach((n,i)=>{const el=document.createElement("div");el.className="node"+(n[2]===1?" inv":n[2]===2?" inv2":"");el.title=n[1];el.setAttribute("aria-label",n[1]);
   const src=n[0];el.innerHTML=src.startsWith("g:")?GLYPH[src.slice(2)]:`<img src="${src.startsWith("si:")?ICON(src.slice(3)):(LOGO["dev_"+src.split("/").pop()]||DEV+src+".svg")}" alt="">`;
   orbit.appendChild(el);nodeEls.push([el,0,0])});
@@ -1188,13 +1290,24 @@ function brainShape(){
   ANCH=nodeEls.map(()=>Math.floor(Math.random()*1500));
 }
 brainShape();
+let CHIPR=[],RA=0,RB=0,RMID=0,ARC=[],HERO_WIDE=true;
+const geo=()=>({S:BW<940?Math.min(BW*.3,BH*.42,170):Math.min(BW*.125,BH*.44,180),CX:BW/2,CY:BH*.55});
+/* the ring is an ellipse walked by arc length, so logos keep equal gaps and one steady speed */
+function buildRing(){ARC=[0];let px=RA,py=0;for(let i=1;i<=720;i++){const a=i/720*Math.PI*2,x=Math.cos(a)*RA,y=Math.sin(a)*RB;ARC.push(ARC[i-1]+Math.hypot(x-px,y-py));px=x;py=y}}
+function ringAngle(u){const t=((u%1+1)%1)*ARC[720];let lo=0,hi=720;while(hi-lo>1){const m=(lo+hi)>>1;if(ARC[m]<=t)lo=m;else hi=m}return (lo+(t-ARC[lo])/((ARC[hi]-ARC[lo])||1))/720*Math.PI*2}
+/* 1 when a logo is clear of every label, easing to 0 before it would touch one */
+function clearOfChips(X,Y,r){let f=1;for(const [x0,y0,x1,y1] of CHIPR){const d=Math.hypot(Math.max(x0-X,0,X-x1),Math.max(y0-Y,0,Y-y1))-r;f=Math.min(f,Math.max(0,Math.min(1,(d-6)/26)))}return f}
 function sizeBrain(){const d=Math.min(devicePixelRatio,2);BW=orbit.clientWidth;BH=orbit.clientHeight;bc.width=BW*d;bc.height=BH*d;bx.setTransform(d,0,0,d,0,0);
-  chipEls.forEach(([el,fx,fy])=>{el.style.left=(fx*BW-el.offsetWidth/2)+"px";el.style.top=(fy*BH)+"px"})}
+  const {S,CX,CY}=geo(),mid=CY-S*.12;
+  chipEls.forEach(([el,side,row])=>{const w=el.offsetWidth,h=el.offsetHeight,dx=Math.min(S*2.14+w/2+62,BW/2-w/2-8);if(side)RA=Math.min(S*2.15,dx-w/2-58);
+    el.style.left=Math.round(CX+side*dx-w/2)+"px";el.style.top=Math.round(mid+row*S*.66-h/2)+"px"});
+  HERO_WIDE=chipEls[0][0].offsetParent!==null;RMID=mid;RB=Math.max(S*.7,104);buildRing();
+  CHIPR=chipEls.map(([el])=>[el.offsetLeft,el.offsetTop,el.offsetLeft+el.offsetWidth,el.offsetTop+el.offsetHeight])}
 let mouse={x:-999,y:-999},tgt={x:0,y:0},cur2={x:0,y:0};
 const heroEl=$("#home");
 heroEl.addEventListener("pointermove",e=>{const r=bc.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;tgt.x=(e.clientX/innerWidth-.5);tgt.y=(e.clientY/innerHeight-.5)});
 heroEl.addEventListener("pointerleave",()=>{mouse={x:-999,y:-999};tgt={x:0,y:0}});
-function resize(){sizeStars();sizeBrain()}resize();addEventListener("resize",resize);
+function resize(){sizeStars();sizeBrain()}resize();document.fonts&&document.fonts.ready.then(sizeBrain);addEventListener("resize",resize);
 let heroVisible=true;new IntersectionObserver(es=>heroVisible=es[0].isIntersecting).observe(heroEl);
 
 let activeChip=0;setInterval(()=>{chipEls.forEach(([el],i)=>el.classList.toggle("act",i===activeChip));activeChip=(activeChip+1)%chipEls.length},2200);
@@ -1202,14 +1315,14 @@ const bwall=document.createElement("div");bwall.className="bwall";bwall.setAttri
 function fillWall(){let t="";for(let r=0;r<22;r++){for(let c=0;c<13;c++)t+=Math.random()>.5?"1 ":"0 ";t+="\n"}bwall.textContent=t}
 fillWall();setInterval(()=>{const a=bwall.textContent.split("");for(let k=0;k<14;k++){const i=Math.floor(Math.random()*a.length);if(a[i]==="0"||a[i]==="1")a[i]=a[i]==="0"?"1":"0"}bwall.textContent=a.join("")},140);
 
-let last=0;
-(function frame(t){requestAnimationFrame(frame);if(!heroVisible)return;const T=t/1000,dt=Math.min(.05,(t-last)/1000||0);last=t;const light=false;
+let last=0,STILLT=0;const STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function frame(t){requestAnimationFrame(frame);if(!heroVisible||(STILL&&t-STILLT<1000&&STILLT))return;if(STILL)STILLT=t;const T=STILL?12:t/1000,dt=Math.min(.05,(t-last)/1000||0);last=t;const light=false;
   sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle=light?"#000":"#fff";for(const s of stars){sx.globalAlpha=.15+.4*Math.abs(Math.sin(T*.6+s.p));sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()}sx.globalAlpha=1;
   bx.clearRect(0,0,BW,BH);
   cur2.x+=(tgt.x-cur2.x)*.05;cur2.y+=(tgt.y-cur2.y)*.05;
   const ry=-.32+.38*Math.sin(T*.22)+cur2.x*.9, rx=.1+cur2.y*.35;
   const cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sxr=Math.sin(rx);
-  const S=Math.min(BW*.125,BH*.44,180),CX=BW/2,CY=BH*.55;
+  const {S,CX,CY}=geo();
   const P=P3.map(p=>{let x=p.x*cy+p.z*sy,z=-p.x*sy+p.z*cy,y=p.y*cx-z*sxr;z=p.y*sxr+z*cx;const k=3.2/(3.2+z);
     let X=CX+x*S*k,Y=CY-y*S*k;const dx=X-mouse.x,dy=Y-mouse.y,dd=Math.hypot(dx,dy);if(dd<70&&dd>0){X+=dx/dd*(70-dd)*.3;Y+=dy/dd*(70-dd)*.3}
     return {X,Y,z,k}});
@@ -1228,14 +1341,25 @@ let last=0;
     bx.strokeStyle=hexA(light&&FCOL[e]==="#ffffff"?"#111111":FCOL[e],.95*v);bx.lineWidth=1.4;bx.stroke();
     bx.fillStyle=hexA("#ffffff",light?0:.8*v);bx.fillRect(a.X-1.2,a.Y-1.2,2.4,2.4);bx.fillRect(b.X-1.2,b.Y-1.2,2.4,2.4)}
   bx.globalCompositeOperation="source-over";
+  // connectors: each side label feeds the brain, the lit one carries a pulse
+  chipEls.forEach(([el,side,row],i)=>{if(!side||!CHIPR[i]||!HERO_WIDE)return;const [x0,y0,x1,y1]=CHIPR[i],on=el.classList.contains("act");
+    const ax=side<0?x1:x0,ay=(y0+y1)/2,ex=CX+side*S*(row<0?.98:1.02),ey=CY-S*.12+row*S*.36,mx=(ax+ex)/2;
+    const g=bx.createLinearGradient(ax,0,ex,0),c=on?"150,190,255":"255,255,255";g.addColorStop(0,`rgba(${c},${on?.75:.2})`);g.addColorStop(1,`rgba(${c},${on?.25:.04})`);
+    bx.strokeStyle=g;bx.lineWidth=on?1.3:1;bx.beginPath();bx.moveTo(ax,ay);bx.bezierCurveTo(mx,ay,mx,ey,ex,ey);bx.stroke();
+    if(on){const u=(T*.75)%1,v=1-u,px=v*v*v*ax+3*v*v*u*mx+3*v*u*u*mx+u*u*u*ex,py=v*v*v*ay+3*v*v*u*ay+3*v*u*u*ey+u*u*u*ey;bx.fillStyle="rgba(190,215,255,.95)";bx.beginPath();bx.arc(px,py,2.2,0,7);bx.fill()}});
   // orbiting tool icons in 3D, linked to anchor points on the brain with travelling pulses
-  const n=nodeEls.length;
-  nodeEls.forEach(([el],i)=>{const ang=T*.16+i*6.283/n,R=1.8,hy=-.1+.5*Math.sin(i*1.7+T*.3);
-    let x=Math.cos(ang)*R,z=Math.sin(ang)*R*.75,y=hy;let y2=y*cx-z*sxr,z2=y*sxr+z*cx;const k=3.2/(3.2+z2);
-    const X=CX+x*S*1.08*k,Y=CY-y2*S*k;const behind=z2>.35;
-    el.style.transform=`translate(${X-21}px,${Y-21}px) scale(${(.7+.36*k).toFixed(3)})`;el.style.opacity=behind?.35:1;el.style.zIndex=behind?1:4;
-    const A=P[ANCH[i]%P.length];bx.strokeStyle=light?"rgba(0,0,0,.14)":"rgba(255,255,255,.13)";bx.lineWidth=1;bx.beginPath();bx.moveTo(X,Y);bx.lineTo(A.X,A.Y);bx.stroke();
-    const u=(T*.5+i*.37)%1;bx.fillStyle=FIRECOLS[i%FIRECOLS.length];bx.globalAlpha=behind?.4:.9;bx.beginPath();bx.arc(X+(A.X-X)*u,Y+(A.Y-Y)*u,1.8,0,7);bx.fill();bx.globalAlpha=1});
+  if(HERO_WIDE&&RA>0){const n=nodeEls.length,lap=52;
+    // the track: back half faint, front half a little brighter
+    bx.lineWidth=1;bx.strokeStyle="rgba(255,255,255,.05)";bx.beginPath();bx.ellipse(CX,RMID,RA,RB,0,Math.PI,Math.PI*2);bx.stroke();
+    bx.strokeStyle="rgba(255,255,255,.11)";bx.beginPath();bx.ellipse(CX,RMID,RA,RB,0,0,Math.PI);bx.stroke();
+    nodeEls.forEach(([el],i)=>{const a=ringAngle(i/n+T/lap),c=Math.cos(a),d=Math.sin(a),X=CX+c*RA,Y=RMID+d*RB; // d: -1 behind the brain, 1 in front
+      const sc2=.94+.2*d,vis=(.7+.3*d)*clearOfChips(X,Y,21*sc2);
+      el.style.transform=`translate(${(X-21).toFixed(2)}px,${(Y-21).toFixed(2)}px) scale(${sc2.toFixed(3)})`;el.style.opacity=vis.toFixed(3);
+      // only logos out at the sides are wired in, straight to the nearest edge of the brain
+      const w=Math.max(0,(Math.abs(c)-.72)/.28)*vis;if(w<=.01)return;
+      const x0=X-Math.sign(c)*21*sc2,x1=CX+Math.sign(c)*S*1.12,y1=RMID+d*RB*.55;
+      bx.strokeStyle=`rgba(255,255,255,${(.2*w).toFixed(3)})`;bx.beginPath();bx.moveTo(x0,Y);bx.lineTo(x1,y1);bx.stroke();
+      const u=(T*.45+i*.37)%1;bx.globalAlpha=w;bx.fillStyle=FIRECOLS[i%FIRECOLS.length];bx.beginPath();bx.arc(x0+(x1-x0)*u,Y+(y1-Y)*u,1.8,0,7);bx.fill();bx.globalAlpha=1})}
 })(0);
 
 /* ---------------- marquee: logo before each skill ---------------- */
